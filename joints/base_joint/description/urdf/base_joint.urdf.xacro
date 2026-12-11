@@ -10,17 +10,17 @@
         <inertia ixx="0.166667" ixy="0" ixz="0" iyy="0.166667" iyz="0" izz="0.166667" />
       </inertial>
       <visual>
-        <origin xyz="0 0 0.0" rpy="0 0 0" />
+        <origin xyz="0 0 0" rpy="1.570796 0 0" />
         <geometry>
-          <mesh filename="meshes/base_joint_visual.glb" />
+          <mesh filename="package://base_joint_description/meshes/base_joint_visual.glb" />
         </geometry>
       </visual>
-      <collision>
-        <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <!-- <collision>
+        <origin xyz="0 0 0.0528" rpy="0 0 0" />
         <geometry>
-          <mesh filename="meshes/base_joint_collision.stl" />
+          <mesh filename="package://base_joint_description/meshes/base_joint_collision.stl" />
         </geometry>
-      </collision>
+      </collision> -->
     </link>
 
     <!-- Provide empty links for upstream/downstream joints to attach -->
@@ -28,8 +28,14 @@
     <link name="${prefix}_joint_out" />
 
     <!-- Fixed connection from base to its output attachment -->
+    <joint name="${prefix}_in_to_base" type="fixed">
+      <origin xyz="0 0 0" rpy="-3.141593 0 -1.570796" />
+      <parent link="${prefix}_joint_in" />
+      <child link="${prefix}_base_link" />
+    </joint>
+
     <joint name="${prefix}_base_to_out" type="fixed">
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.105" rpy="0 0 1.570796" />
       <parent link="${prefix}_base_link" />
       <child link="${prefix}_joint_out" />
     </joint>
