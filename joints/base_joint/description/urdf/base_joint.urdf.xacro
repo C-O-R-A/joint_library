@@ -12,13 +12,13 @@
       <visual>
         <origin xyz="0 0 0.0" rpy="0 0 0" />
         <geometry>
-          <mesh filename="meshes/base_joint_visual.glb" />
+          <mesh filename="file://$(find base_joint_description)/meshes/base_joint_visual.glb" />
         </geometry>
       </visual>
       <collision>
         <origin xyz="0 0 0.0" rpy="0 0 0" />
         <geometry>
-          <mesh filename="meshes/base_joint_collision.stl" />
+          <mesh filename="file://$(find base_joint_description)/meshes/base_joint_collision.stl" />
         </geometry>
       </collision>
     </link>

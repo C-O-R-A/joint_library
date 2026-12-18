@@ -21,7 +21,7 @@
     "visual": "description/meshes/base_joint_visual.glb",
     "collision": "description/meshes/base_joint_collision.stl"
   },
-  "urdf": "description/urdf/base_urdf.xacro",
+  "urdf": "description/urdf/base_joint.urdf.xacro",
   "connectors": [
     {
       "name": "joint_out",
